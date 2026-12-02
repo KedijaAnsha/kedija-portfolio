@@ -1,162 +1,628 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Kedija Ansha - CV</title>
-    <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #f0f2f5; color: #333; line-height: 1.5; padding: 30px 20px; }
-        .cv-wrapper { max-width: 850px; margin: 0 auto; background: #fff; box-shadow: 0 10px 30px rgba(0,0,0,0.1); border-radius: 8px; overflow: hidden; display: flex; }
-        
-        /* Sidebar */
-        .cv-sidebar { width: 32%; background: #0B1F3A; color: #fff; padding: 40px 25px; }
-        .cv-sidebar h1 { font-size: 24px; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 5px; line-height: 1.2; }
-        .cv-sidebar h2 { font-size: 13px; font-weight: 400; color: #a0aec0; margin-bottom: 30px; }
-        .cv-sidebar h3 { font-size: 13px; text-transform: uppercase; letter-spacing: 1.5px; border-bottom: 1px solid rgba(255,255,255,0.2); padding-bottom: 5px; margin: 25px 0 15px; color: #63b3ed; }
-        .cv-sidebar p, .cv-sidebar li { font-size: 12px; color: #cbd5e0; margin-bottom: 8px; }
-        .cv-sidebar ul { list-style: none; }
-        .cv-sidebar .contact-info p { margin-bottom: 6px; display: flex; align-items: center; }
-        
-        /* Main Content */
-        .cv-main { width: 68%; padding: 40px 35px; }
-        .cv-main h1 { display: none; } /* Hide main title to use sidebar one */
-        .cv-main h2 { font-size: 15px; text-transform: uppercase; letter-spacing: 1px; color: #0B1F3A; border-bottom: 2px solid #63b3ed; padding-bottom: 5px; margin: 20px 0 12px; }
-        .cv-main h2:first-of-type { margin-top: 0; }
-        .cv-main p, .cv-main li { font-size: 13px; color: #4a5568; margin-bottom: 8px; line-height: 1.6; }
-        .cv-main ul { padding-left: 18px; margin-bottom: 15px; }
-        
-        .cv-item { margin-bottom: 15px; }
-        .cv-item-title { font-weight: 700; color: #0B1F3A; font-size: 14px; }
-        .cv-item-subtitle { font-style: italic; color: #718096; font-size: 12px; margin-bottom: 5px; }
-        .cv-item-date { float: right; font-size: 12px; color: #718096; font-weight: 600; }
+    <meta name="description" content="Kedija Ansha - COP32 Volunteer Application CV">
+    <title>Kedija Ansha | Professional CV</title>
 
-        /* Print Settings */
+    <style>
+        @page {
+            size: A4 portrait;
+            margin: 0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: #edf0f4;
+            color: #333;
+            padding: 25px 15px;
+            line-height: 1.4;
+        }
+
+        .print-bar {
+            text-align: center;
+            margin-bottom: 18px;
+        }
+
+        .print-btn {
+            background: #0B1F3A;
+            color: white;
+            border: none;
+            padding: 11px 24px;
+            border-radius: 5px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .print-btn:hover {
+            background: #183b60;
+        }
+
+        .cv-wrapper {
+            width: 210mm;
+            min-height: 297mm;
+            margin: auto;
+            background: white;
+            display: grid;
+            grid-template-columns: 32% 68%;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.12);
+            overflow: hidden;
+        }
+
+        /* SIDEBAR */
+
+        .cv-sidebar {
+            background: #0B1F3A;
+            color: white;
+            padding: 12mm 7mm;
+        }
+
+        .photo-wrap {
+            text-align: center;
+            margin-bottom: 14px;
+        }
+
+        .photo-wrap img {
+            width: 105px;
+            height: 115px;
+            object-fit: cover;
+            object-position: center;
+            border: 3px solid #63b3ed;
+            border-radius: 8px;
+        }
+
+        .photo-placeholder {
+            width: 105px;
+            height: 115px;
+            border: 2px dashed #63b3ed;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: auto;
+            color: #cbd5e0;
+            font-size: 10px;
+            text-align: center;
+        }
+
+        .sidebar-name {
+            font-size: 21px;
+            font-weight: 800;
+            text-align: center;
+            letter-spacing: 1px;
+            margin-bottom: 5px;
+        }
+
+        .sidebar-subtitle {
+            color: #a0aec0;
+            font-size: 10px;
+            text-align: center;
+            line-height: 1.5;
+            margin-bottom: 20px;
+        }
+
+        .cv-sidebar h3 {
+            font-size: 10px;
+            color: #63b3ed;
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            border-bottom: 1px solid rgba(255,255,255,0.25);
+            padding-bottom: 5px;
+            margin: 18px 0 9px;
+        }
+
+        .cv-sidebar p,
+        .cv-sidebar li {
+            font-size: 9px;
+            color: #d5deea;
+            line-height: 1.5;
+            margin-bottom: 5px;
+            overflow-wrap: anywhere;
+        }
+
+        .cv-sidebar ul {
+            list-style: none;
+        }
+
+        .cv-sidebar strong {
+            color: white;
+        }
+
+        .cv-sidebar a {
+            color: #d5deea;
+            text-decoration: none;
+        }
+
+        .sidebar-skill {
+            margin-bottom: 7px;
+            font-size: 9px;
+            color: #d5deea;
+            line-height: 1.45;
+        }
+
+        .sidebar-skill strong {
+            display: block;
+            color: white;
+        }
+
+        /* MAIN CONTENT */
+
+        .cv-main {
+            padding: 13mm 9mm 10mm;
+            background: white;
+        }
+
+        .main-header {
+            border-left: 4px solid #63b3ed;
+            padding-left: 12px;
+            margin-bottom: 16px;
+        }
+
+        .main-header h1 {
+            color: #0B1F3A;
+            font-size: 23px;
+            font-weight: 800;
+            letter-spacing: 1px;
+        }
+
+        .main-header p {
+            color: #287a91;
+            font-size: 10px;
+            font-weight: 600;
+            margin-top: 3px;
+            line-height: 1.4;
+        }
+
+        .cv-main h2 {
+            font-size: 10.5px;
+            color: #0B1F3A;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-bottom: 1.5px solid #63b3ed;
+            padding-bottom: 4px;
+            margin: 13px 0 8px;
+        }
+
+        .cv-main p,
+        .cv-main li {
+            font-size: 9.2px;
+            line-height: 1.45;
+            color: #4a5568;
+        }
+
+        .cv-main ul {
+            padding-left: 14px;
+            margin: 4px 0 6px;
+        }
+
+        .cv-main li {
+            margin-bottom: 2px;
+        }
+
+        .cv-item {
+            margin-bottom: 9px;
+            break-inside: avoid;
+        }
+
+        .cv-item-title {
+            font-size: 10px;
+            font-weight: 700;
+            color: #0B1F3A;
+        }
+
+        .cv-item-subtitle {
+            font-size: 8.7px;
+            font-style: italic;
+            color: #718096;
+            margin: 2px 0 3px;
+        }
+
+        .cv-item-date {
+            float: right;
+            font-size: 8px;
+            color: #287a91;
+            font-weight: 600;
+            margin-left: 5px;
+        }
+
+        .footer-note {
+            border-top: 1px solid #dce3eb;
+            margin-top: 12px;
+            padding-top: 7px;
+            color: #718096;
+            font-size: 8px;
+            text-align: center;
+        }
+
+        /* PRINT */
+
         @media print {
-            body { background: #fff; padding: 0; }
-            .cv-wrapper { box-shadow: none; max-width: 100%; border-radius: 0; }
-            .cv-sidebar { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-            .cv-main h2 { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+            html, body {
+                width: 210mm;
+                height: 297mm;
+                margin: 0;
+                padding: 0;
+                background: white;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+
+            .print-bar {
+                display: none;
+            }
+
+            .cv-wrapper {
+                width: 210mm;
+                height: 297mm;
+                min-height: 297mm;
+                margin: 0;
+                box-shadow: none;
+                border-radius: 0;
+                overflow: hidden;
+            }
+
+            .cv-sidebar {
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+
+            .cv-main {
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+
+            a {
+                text-decoration: none;
+            }
+        }
+
+        /* MOBILE PREVIEW */
+
+        @media screen and (max-width: 700px) {
+            body {
+                padding: 10px 5px;
+            }
+
+            .cv-wrapper {
+                width: 100%;
+                grid-template-columns: 1fr;
+            }
+
+            .cv-sidebar,
+            .cv-main {
+                padding: 25px;
+            }
+
+            .cv-sidebar {
+                text-align: left;
+            }
         }
     </style>
 </head>
+
 <body>
-    <div class="cv-wrapper">
-        <!-- SIDEBAR -->
-        <div class="cv-sidebar">
-            <h1>Kedija Ansha</h1>
-            <h2>Software Engineering Student | Aspiring Full-Stack Developer</h2>
-            
-            <h3>Contact</h3>
-            <div class="contact-info">
-                <p>Shashemene, Ethiopia</p>
-                <p>Anshakedija94@gmail.com</p>
-                <p>+251 98 348 8959</p>
-                <p>github.com/KedijaAnsha</p>
-                <p>youtube.com/@kedijaansha</p>
-            </div>
-            
-            <h3>Technical Skills</h3>
-            <ul>
-                <li><strong>Programming:</strong> Java, C++, JavaScript</li>
-                <li><strong>Frontend:</strong> HTML5, CSS3, React.js</li>
-                <li><strong>Backend:</strong> Node.js, Express.js</li>
-                <li><strong>Databases:</strong> MySQL, MongoDB, SQLite</li>
-                <li><strong>Mobile:</strong> Android Development with Java</li>
-                <li><strong>Tools & Platforms:</strong> Git, GitHub, Docker, Jira, ProjectLibre, Trello, Notion, Duolingo</li>
-            </ul>
-            
-            <h3>Languages</h3>
-            <ul>
-                <li>Afaan Oromo</li>
-                <li>Amharic</li>
-                <li>English</li>
-                <li>Arabic</li>
-                <li>Turkish</li>
-                <li>Chinese (Level One - Learning)</li>
-            </ul>
-        </div>
-        
-        <!-- MAIN CONTENT -->
-        <div class="cv-main">
-            <h2>Professional Summary</h2>
-            <p>A motivated fourth-year Software Engineering student at Wachemo University with practical experience in academic software development, teamwork, and community engagement. Interested in full-stack development, mobile application development, and emerging technologies. A multilingual communicator with a passion for learning, cultural exchange, and using technology to address real-world challenges. Eager to gain professional experience, contribute to collaborative projects, and continue developing technical and interpersonal skills.</p>
-            
-            <h2>Education</h2>
-            <div class="cv-item">
-                <span class="cv-item-date">2022 – Present</span>
-                <div class="cv-item-title">Bachelor of Science in Software Engineering</div>
-                <div class="cv-item-subtitle">Wachemo University, Ethiopia | Fourth-Year Undergraduate Student</div>
-            </div>
-            
-            <h2>Project Experience</h2>
-            <div class="cv-item">
-                <div class="cv-item-title">Distributed Food Delivery System</div>
-                <div class="cv-item-subtitle">Java RMI-based system (coursework)</div>
-                <ul>
-                    <li>Architected a multi-tiered distributed food ordering system leveraging Java Remote Method Invocation (RMI).</li>
-                    <li>Implemented synchronous communication protocols between clients, dispatch servers, and restaurant nodes.</li>
-                    <li>Designed concurrency and state tracking mechanisms to ensure data consistency across distributed workflows.</li>
-                </ul>
-            </div>
-            
-            <div class="cv-item">
-                <div class="cv-item-title">Quizzy – Android Quiz Application</div>
-                <div class="cv-item-subtitle">Group Academic Software Development Project</div>
-                <ul>
-                    <li>Developed an Android quiz application using Java.</li>
-                    <li>Implemented SQLite database functionality for local data management.</li>
-                    <li>Worked with user sessions and guest-mode functionality.</li>
-                    <li>Designed an application for practicing computer science and software engineering questions.</li>
-                </ul>
-            </div>
-            
-            <div class="cv-item">
-                <div class="cv-item-title">Wache-Market – Group Software Project</div>
-                <div class="cv-item-subtitle">Project Manager</div>
-                <ul>
-                    <li>Collaborated with a student development team on a market-related software project.</li>
-                    <li>Coordinated project activities and team responsibilities.</li>
-                    <li>Used Jira and ProjectLibre for project planning and task management.</li>
-                    <li>Worked alongside team members responsible for backend development, frontend development, and quality assurance.</li>
-                </ul>
-            </div>
-            
-            <h2>Volunteering & Community Engagement</h2>
-            <div class="cv-item">
-                <span class="cv-item-date">December 2025</span>
-                <div class="cv-item-title">Volunteer Translation Support</div>
-                <div class="cv-item-subtitle">Oda Hulle General Hospital</div>
-                <p>Contributed volunteer translation support to facilitate communication with visitors.</p>
-            </div>
-            
-            <div class="cv-item">
-                <span class="cv-item-date">August 14–15, 2026</span>
-                <div class="cv-item-title">Addis Reading Festival Volunteer</div>
-                <div class="cv-item-subtitle">Organization for Learning and Development (OFLAD-NGO)</div>
-                <p>Supported a children's reading and educational experience, contributing to a community initiative promoting reading and learning.</p>
-            </div>
-            
-            <h2>International Participation</h2>
-            <div class="cv-item">
-                <span class="cv-item-date">December 5–6, 2025</span>
-                <div class="cv-item-title">5th Istanbul Education Summit</div>
-                <div class="cv-item-subtitle">Türkiye Maarif Foundation</div>
-                <p>Participated in an international education summit. Received a certificate of participation.</p>
-            </div>
-            
-            <h2>Certifications & Recognition</h2>
-            <ul>
-                <li>Chinese Language Level One Certificate — Ni Hao ሐበሻ Language School</li>
-                <li>Certificate of Appreciation — OFLAD-NGO, Addis Reading Festival, 2026</li>
-                <li>Volunteer Translation Support Certificate — Oda Hulle General Hospital, 2025</li>
-                <li>Certificate of Participation — 5th Istanbul Education Summit, 2025</li>
-                <li>School Extracurricular Participation Certificates — Science and Technology Club, Voluntary Club, Library Club, English Language Club</li>
-            </ul>
-            
-            <h2>Interests</h2>
-            <p>Software development, technology innovation, language learning, cultural exchange, reading, and community service.</p>
-        </div>
+
+    <div class="print-bar">
+        <button class="print-btn" onclick="window.print()">
+            Print / Save CV as PDF
+        </button>
     </div>
+
+    <div class="cv-wrapper">
+
+        <!-- LEFT SIDEBAR -->
+
+        <aside class="cv-sidebar">
+
+            <div class="photo-wrap">
+                <div class="photo-placeholder" id="photoPlaceholder">
+                    Professional<br>Photo
+                </div>
+                <img
+                    src="images/kedija-cop32.jpg"
+                    alt="Kedija Ansha"
+                    id="profilePhoto"
+                    style="display:none;"
+                    onload="this.style.display='inline-block'; document.getElementById('photoPlaceholder').style.display='none';"
+                >
+            </div>
+
+            <div class="sidebar-name">KEDIJA ANSHA</div>
+
+            <div class="sidebar-subtitle">
+                Software Engineering Student<br>
+                International Conference Delegate<br>
+                Volunteer
+            </div>
+
+            <h3>Contact Information</h3>
+
+            <ul>
+                <li><strong>Location:</strong> Ethiopia</li>
+                <li><strong>Phone:</strong> +251 983 488 959</li>
+                <li><strong>Email:</strong><br>
+                    <a href="mailto:Anshakedija94@gmail.com">
+                        Anshakedija94@gmail.com
+                    </a>
+                </li>
+                <li><strong>GitHub:</strong><br>
+                    <a href="https://github.com/KedijaAnsha">
+                        github.com/KedijaAnsha
+                    </a>
+                </li>
+                <li><strong>Portfolio:</strong><br>
+                    <a href="https://kedijaansha.github.io/kedija-portfolio/">
+                        kedijaansha.github.io/kedija-portfolio
+                    </a>
+                </li>
+            </ul>
+
+            <h3>Languages</h3>
+
+            <ul>
+                <li><strong>Afaan Oromo</strong></li>
+                <li><strong>Amharic</strong></li>
+                <li><strong>English</strong></li>
+                <li><strong>Arabic</strong></li>
+                <li><strong>Turkish:</strong> Intermediate</li>
+                <li><strong>Chinese:</strong> Beginner (Level One)</li>
+            </ul>
+
+            <h3>Digital Skills</h3>
+
+            <div class="sidebar-skill">
+                <strong>Programming</strong>
+                Java, C++, JavaScript
+            </div>
+
+            <div class="sidebar-skill">
+                <strong>Web Development</strong>
+                HTML, CSS, React, Node.js, Express.js
+            </div>
+
+            <div class="sidebar-skill">
+                <strong>Databases</strong>
+                MySQL, MongoDB, SQLite
+            </div>
+
+            <div class="sidebar-skill">
+                <strong>Tools</strong>
+                Git, GitHub, Docker, Jira, ProjectLibre
+            </div>
+
+            <h3>Professional Skills</h3>
+
+            <ul>
+                <li>Multilingual Communication</li>
+                <li>Cross-Cultural Interaction</li>
+                <li>Teamwork and Collaboration</li>
+                <li>Coordination and Organization</li>
+                <li>Adaptability</li>
+                <li>Time Management</li>
+                <li>Community Engagement</li>
+            </ul>
+
+        </aside>
+
+        <!-- MAIN CONTENT -->
+
+        <main class="cv-main">
+
+            <header class="main-header">
+                <h1>KEDIJA ANSHA</h1>
+                <p>
+                    MULTILINGUAL SOFTWARE ENGINEERING STUDENT |
+                    INTERNATIONAL CONFERENCE DELEGATE |
+                    VOLUNTEER
+                </p>
+            </header>
+
+            <section>
+                <h2>Professional Profile</h2>
+
+                <p>
+                    A motivated fourth-year Software Engineering student
+                    at Wachemo University, passionate about international
+                    collaboration, cultural exchange, and community service.
+                    Experienced in volunteer translation support and
+                    international conference participation, including
+                    representing Wachemo University as a delegate at the
+                    5th International Conference on Public Health in Africa
+                    (CPHIA 2026). Communicates across multiple languages
+                    and cultures, with a strong interest in volunteering,
+                    event support, guest assistance, and contributing to
+                    meaningful international initiatives. Eager to
+                    contribute communication, teamwork, adaptability,
+                    and digital skills to COP32 while continuing her
+                    academic journey.
+                </p>
+            </section>
+
+            <section>
+                <h2>Education</h2>
+
+                <div class="cv-item">
+                    <span class="cv-item-date">
+                        Expected February 2028
+                    </span>
+
+                    <div class="cv-item-title">
+                        Bachelor of Science in Software Engineering
+                    </div>
+
+                    <div class="cv-item-subtitle">
+                        Wachemo University, Ethiopia | 2022 – Present
+                    </div>
+                </div>
+            </section>
+
+            <section>
+                <h2>International Conference Participation</h2>
+
+                <div class="cv-item">
+                    <span class="cv-item-date">
+                        November 23–27, 2026
+                    </span>
+
+                    <div class="cv-item-title">
+                        5th International Conference on Public Health
+                        in Africa (CPHIA 2026)
+                    </div>
+
+                    <div class="cv-item-subtitle">
+                        Conference Delegate | Representing Wachemo University
+                    </div>
+
+                    <p>
+                        Participated in a major international public
+                        health conference during my university internship,
+                        representing Wachemo University and engaging with
+                        an international conference environment.
+                    </p>
+                </div>
+
+                <div class="cv-item">
+                    <span class="cv-item-date">
+                        December 5–6, 2025
+                    </span>
+
+                    <div class="cv-item-title">
+                        5th Istanbul Education Summit
+                    </div>
+
+                    <div class="cv-item-subtitle">
+                        International Participant | Türkiye Maarif Foundation
+                    </div>
+
+                    <p>
+                        Participated in an international education summit
+                        and received a certificate of participation.
+                    </p>
+                </div>
+            </section>
+
+            <section>
+                <h2>Volunteer Experience</h2>
+
+                <div class="cv-item">
+                    <span class="cv-item-date">
+                        August 14–15, 2026
+                    </span>
+
+                    <div class="cv-item-title">
+                        Addis Reading Festival Volunteer
+                    </div>
+
+                    <div class="cv-item-subtitle">
+                        OFLAD-NGO
+                    </div>
+
+                    <p>
+                        Contributed volunteer support to a children's
+                        reading festival, helping promote reading,
+                        education, and community engagement.
+                    </p>
+                </div>
+
+                <div class="cv-item">
+                    <span class="cv-item-date">
+                        December 2025
+                    </span>
+
+                    <div class="cv-item-title">
+                        Volunteer Translation Support
+                    </div>
+
+                    <div class="cv-item-subtitle">
+                        Oda Hulle General Hospital
+                    </div>
+
+                    <p>
+                        Provided volunteer translation support to
+                        facilitate communication with visitors.
+                    </p>
+                </div>
+            </section>
+
+            <section>
+                <h2>Leadership & Project Experience</h2>
+
+                <div class="cv-item">
+                    <div class="cv-item-title">
+                        Wache-Market | Group Software Project
+                    </div>
+
+                    <div class="cv-item-subtitle">
+                        Project Manager
+                    </div>
+
+                    <p>
+                        Collaborated with a student development team,
+                        coordinated project activities and responsibilities,
+                        and used Jira and ProjectLibre for planning
+                        and task management.
+                    </p>
+                </div>
+
+                <div class="cv-item">
+                    <div class="cv-item-title">
+                        Quizzy | Android Quiz Application
+                    </div>
+
+                    <div class="cv-item-subtitle">
+                        Group Academic Project
+                    </div>
+
+                    <p>
+                        Collaborated on an Android application developed
+                        using Java and SQLite, with guest-mode and
+                        user-session functionality.
+                    </p>
+                </div>
+            </section>
+
+            <section>
+                <h2>Certifications & Recognition</h2>
+
+                <ul>
+                    <li>
+                        Certificate of Participation – CPHIA 2026,
+                        Wachemo University representation.
+                    </li>
+                    <li>
+                        Certificate of Appreciation – OFLAD-NGO,
+                        Addis Reading Festival, 2026.
+                    </li>
+                    <li>
+                        Volunteer Translation Support Certificate –
+                        Oda Hulle General Hospital, 2025.
+                    </li>
+                    <li>
+                        Certificate of Participation – 5th Istanbul
+                        Education Summit, 2025.
+                    </li>
+                    <li>
+                        Chinese Language Level One Certificate –
+                        Ni Hao ሐበሻ Language School.
+                    </li>
+                </ul>
+            </section>
+
+            <div class="footer-note">
+                KEDIJA ANSHA | Professional CV | Ethiopia
+            </div>
+
+        </main>
+    </div>
+
 </body>
 </html>
